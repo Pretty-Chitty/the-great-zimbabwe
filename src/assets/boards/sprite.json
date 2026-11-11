@@ -1,0 +1,12 @@
+{
+  "overrides": {
+    "^vpBoard": {
+      "maxWidth": 1500,
+      "format": "jpg"
+    }
+  },
+  "default": {
+    "maxWidth": 320,
+    "format": "jpg"
+  }
+}

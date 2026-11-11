@@ -1,0 +1,23 @@
+.env
+node_modules
+dist
+coverage
+docs
+build
+yarn 
+.DS_Store
+.ftpsettings.json
+.ftpSettings.json
+state.json
+
+# Rulebook and raw sources (kept locally, not committed): inputs to scripts/,
+# which write the shipped assets into src/
+*.pdf
+rules.txt
+pages/
+art-src/
+art-build/
+
+# AI training / testbed output
+results/
+*.log

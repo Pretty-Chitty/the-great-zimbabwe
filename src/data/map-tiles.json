@@ -1,0 +1,16 @@
+{
+  "_legend": ". empty land, W water, C clay, T wood, I ivory, D diamond, S starting area. Rows top to bottom as scanned (TTS mod 3648849351, GZ_TileN.png).",
+  "tiles": [
+    { "id": 0, "start": true, "src": "GZ_Tile0.png", "rows": ["..S..S", "......", "S..T..", "..C..S", "......", "S..S.."] },
+    { "id": 1, "src": "GZ_Tile1.png", "rows": ["D..WWW", "...WWW", "C...I.", "......", "......", "......"] },
+    { "id": 2, "src": "GZ_Tile2.png", "rows": [".W....", ".W.I..", ".W....", ".WI...", ".WWW..", ".WWW.T"] },
+    { "id": 3, "src": "GZ_Tile3.png", "rows": ["WWWW.T", "WWWW..", "WWWW..", "..ID..", "......", "......"] },
+    { "id": 4, "src": "GZ_Tile4.png", "rows": ["..W...", "..WCI.", "..WC..", "..W...", "..WWWW", "..WWWW"] },
+    { "id": 5, "src": "GZ_Tile5.png", "rows": ["WWWW..", "WWWW..", "..T...", "......", "D....C", "......"] },
+    { "id": 6, "src": "GZ_Tile6.png", "rows": [".WWWWW", ".I....", "...T..", "...T..", "WW....", "WW...."] },
+    { "id": 7, "src": "GZ_Tile7.png", "rows": ["......", ".C..T.", "WW....", "WW....", "WWWW..", ".WWW.C"] },
+    { "id": 8, "src": "GZ_Tile8.png", "rows": [".....W", ".C...W", ".....W", ".....W", ".WWDTW", ".WW..W"] },
+    { "id": 9, "src": "GZ_Tile9.png", "rows": ["..WW..", ".TWWC.", "......", "......", "....T.", "......"] },
+    { "id": 10, "src": "GZ_Tile10.png", "rows": ["WW....", "WWI...", "..C...", "......", ".D..WW", "....WW"] }
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "overrides": {
+    "^tech": {
+      "maxWidth": 761,
+      "format": "jpg"
+    }
+  },
+  "default": {
+    "maxWidth": 500,
+    "format": "jpg"
+  }
+}

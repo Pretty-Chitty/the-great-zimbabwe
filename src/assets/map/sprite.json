@@ -1,0 +1,12 @@
+{
+  "overrides": {
+    "^bg": {
+      "maxWidth": 498,
+      "format": "jpg"
+    }
+  },
+  "default": {
+    "maxWidth": 128,
+    "format": "jpg"
+  }
+}

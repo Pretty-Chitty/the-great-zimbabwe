@@ -1,0 +1,530 @@
+{
+ "en": {
+  "welcome": {
+   "hash": "9ebfe3424536",
+   "sentenceTimes": [
+    0,
+    3.057,
+    8.925
+   ],
+   "duration": 15.403
+  },
+  "map": {
+   "hash": "c2a410ac6aef",
+   "sentenceTimes": [
+    0,
+    3.944,
+    5.725,
+    11.128
+   ],
+   "duration": 17.018
+  },
+  "goal": {
+   "hash": "855ee783383a",
+   "sentenceTimes": [
+    0,
+    2.443,
+    6.762,
+    15.991,
+    20.751,
+    23.132
+   ],
+   "duration": 27.154
+  },
+  "vr-up": {
+   "hash": "f1c0db184204",
+   "sentenceTimes": [
+    0,
+    3.484,
+    10.606,
+    14.852
+   ],
+   "duration": 17.91
+  },
+  "queue": {
+   "hash": "9afa614e95d5",
+   "sentenceTimes": [
+    0,
+    3.465
+   ],
+   "duration": 10.134
+  },
+  "supply": {
+   "hash": "497667750d8d",
+   "sentenceTimes": [
+    0,
+    4.978,
+    6.902,
+    10.989,
+    15.052,
+    19.763,
+    24.261,
+    27.454,
+    30.233,
+    36.666,
+    47.592,
+    50.939
+   ],
+   "duration": 57.272
+  },
+  "gods": {
+   "hash": "609d198c2d23",
+   "sentenceTimes": [
+    0,
+    6.192,
+    13.152
+   ],
+   "duration": 17.58
+  },
+  "your-panel": {
+   "hash": "55531b3eef50",
+   "sentenceTimes": [
+    0,
+    3.538,
+    7.63,
+    13.619
+   ],
+   "duration": 17.792
+  },
+  "others-first": {
+   "hash": "65121c4848dd",
+   "sentenceTimes": [
+    0,
+    4.192
+   ],
+   "duration": 7.042
+  },
+  "first-monument": {
+   "hash": "ec75d733d988",
+   "sentenceTimes": [
+    0,
+    3.03,
+    6.989
+   ],
+   "duration": 12.345
+  },
+  "first-done": {
+   "hash": "eb71ef59aa29",
+   "sentenceTimes": [
+    0,
+    4.052
+   ],
+   "duration": 6.332
+  },
+  "first-confirm": {
+   "hash": "3676b9d2daeb",
+   "sentenceTimes": [
+    0
+   ],
+   "duration": 3.062
+  },
+  "gifts": {
+   "hash": "0200394283cd",
+   "sentenceTimes": [
+    0,
+    2.64,
+    8.624,
+    11.474
+   ],
+   "duration": 22.33
+  },
+  "give": {
+   "hash": "65d596b23f91",
+   "sentenceTimes": [
+    0,
+    5.004
+   ],
+   "duration": 7.272
+  },
+  "give-confirm": {
+   "hash": "b991a206c56a",
+   "sentenceTimes": [
+    0
+   ],
+   "duration": 1.959
+  },
+  "others-gifts": {
+   "hash": "0724cd6d0933",
+   "sentenceTimes": [
+    0,
+    3.627,
+    7.555
+   ],
+   "duration": 11.357
+  },
+  "order": {
+   "hash": "b2b9dca75a9d",
+   "sentenceTimes": [
+    0,
+    5.677,
+    9.598,
+    14.722,
+    21.426
+   ],
+   "duration": 27.433
+  },
+  "turn-menu": {
+   "hash": "d96314bbe92e",
+   "sentenceTimes": [
+    0,
+    5.113,
+    9.978,
+    12.648,
+    19.143
+   ],
+   "duration": 22.654
+  },
+  "choose-god": {
+   "hash": "b5abb746dd3b",
+   "sentenceTimes": [
+    0,
+    1.688,
+    6.359
+   ],
+   "duration": 8.068
+  },
+  "take-action": {
+   "hash": "628ddc5ad642",
+   "sentenceTimes": [
+    0,
+    1.827
+   ],
+   "duration": 3.769
+  },
+  "choose-tech": {
+   "hash": "3cbfdfbd7692",
+   "sentenceTimes": [
+    0,
+    2.884,
+    7.052
+   ],
+   "duration": 10.166
+  },
+  "drag-craftsman": {
+   "hash": "98aca5890609",
+   "sentenceTimes": [
+    0,
+    3.134,
+    12.327
+   ],
+   "duration": 15.616
+  },
+  "craftsman-done": {
+   "hash": "75186a9d367c",
+   "sentenceTimes": [
+    0,
+    6.432,
+    8.712,
+    12.809,
+    18.998
+   ],
+   "duration": 24.118
+  },
+  "set-price": {
+   "hash": "281d5b8a7c0a",
+   "sentenceTimes": [
+    0,
+    7.366,
+    9.227
+   ],
+   "duration": 15.252
+  },
+  "turn-confirm": {
+   "hash": "035d7ae19abf",
+   "sentenceTimes": [
+    0,
+    4.934
+   ],
+   "duration": 6.475
+  },
+  "sam-1": {
+   "hash": "029f5913a8fa",
+   "sentenceTimes": [
+    0,
+    2.082,
+    9.807,
+    12.707,
+    19.035
+   ],
+   "duration": 21.965
+  },
+  "robin-1": {
+   "hash": "10d9f061a7ed",
+   "sentenceTimes": [
+    0,
+    1.781,
+    6.569,
+    10.161,
+    18.073,
+    21.34,
+    23.926
+   ],
+   "duration": 29.341
+  },
+  "revenue": {
+   "hash": "a58f0ccf49e2",
+   "sentenceTimes": [
+    0,
+    1.955,
+    8.072,
+    13.626,
+    19.422
+   ],
+   "duration": 22.62
+  },
+  "gifts-2": {
+   "hash": "993757448330",
+   "sentenceTimes": [
+    0,
+    1.711,
+    10.481,
+    14.119,
+    18.116
+   ],
+   "duration": 25.024
+  },
+  "sam-2": {
+   "hash": "641162858c41",
+   "sentenceTimes": [
+    0,
+    2.117,
+    6.336,
+    13.4,
+    16.667,
+    19.972,
+    25.597
+   ],
+   "duration": 33.839
+  },
+  "build": {
+   "hash": "849e06e621f8",
+   "sentenceTimes": [
+    0,
+    1.532,
+    7.72,
+    11.812
+   ],
+   "duration": 13.429
+  },
+  "drag-monument": {
+   "hash": "4c0eb07eef9b",
+   "sentenceTimes": [
+    0,
+    7.21
+   ],
+   "duration": 10.5
+  },
+  "build-done": {
+   "hash": "f803c4711f24",
+   "sentenceTimes": [
+    0
+   ],
+   "duration": 1.519
+  },
+  "build-confirm": {
+   "hash": "dc3bdb2681bf",
+   "sentenceTimes": [
+    0
+   ],
+   "duration": 1.541
+  },
+  "robin-2": {
+   "hash": "346565e60752",
+   "sentenceTimes": [
+    0
+   ],
+   "duration": 4.51
+  },
+  "raise": {
+   "hash": "95564cac870d",
+   "sentenceTimes": [
+    0,
+    2.687,
+    11.968
+   ],
+   "duration": 13.665
+  },
+  "revenue-2": {
+   "hash": "5514ed78a9bb",
+   "sentenceTimes": [
+    0,
+    1.77,
+    6.975
+   ],
+   "duration": 10.529
+  },
+  "gifts-3": {
+   "hash": "4e6bba86dd08",
+   "sentenceTimes": [
+    0,
+    1.676,
+    4.56,
+    9.842,
+    13.189
+   ],
+   "duration": 17.954
+  },
+  "sam-3": {
+   "hash": "30eed7f2bbb9",
+   "sentenceTimes": [
+    0,
+    2.519,
+    11.185,
+    17.119,
+    21.639,
+    24.545
+   ],
+   "duration": 32.805
+  },
+  "robin-3": {
+   "hash": "ecbf4f4d26cd",
+   "sentenceTimes": [
+    0
+   ],
+   "duration": 2.42
+  },
+  "mark": {
+   "hash": "28a4fb636bd7",
+   "sentenceTimes": [
+    0,
+    7.691
+   ],
+   "duration": 9.945
+  },
+  "raise-confirm": {
+   "hash": "5b1cef4b1bf4",
+   "sentenceTimes": [
+    0,
+    5.468,
+    12.724
+   ],
+   "duration": 14.265
+  },
+  "rituals": {
+   "hash": "4a6dddafc36d",
+   "sentenceTimes": [
+    0,
+    2.547,
+    10.015,
+    16.8,
+    24.433,
+    32.136
+   ],
+   "duration": 35.708
+  },
+  "round-end": {
+   "hash": "4c28dd34f0ca",
+   "sentenceTimes": [
+    0,
+    6.018
+   ],
+   "duration": 10.875
+  },
+  "the-end": {
+   "hash": "53a27ded7c1d",
+   "sentenceTimes": [
+    0,
+    5.333
+   ],
+   "duration": 14.459
+  },
+  "aid": {
+   "hash": "1de8ea2246e6",
+   "sentenceTimes": [
+    0
+   ],
+   "duration": 7.746
+  },
+  "handover": {
+   "hash": "dcaae774b7a3",
+   "sentenceTimes": [
+    0,
+    3.894
+   ],
+   "duration": 7.8
+  },
+  "gods-2": {
+   "hash": "3a5fb404f79d",
+   "sentenceTimes": [
+    0,
+    4.591,
+    8.044,
+    12.402,
+    16.118,
+    19.478
+   ],
+   "duration": 24.328
+  },
+  "specialists": {
+   "hash": "f3ad8c297324",
+   "sentenceTimes": [
+    0,
+    4.335,
+    7.068,
+    10.068,
+    13.81,
+    15.986,
+    20.158
+   ],
+   "duration": 23.395
+  },
+  "order-track": {
+   "hash": "27731d3de391",
+   "sentenceTimes": [
+    0,
+    2.802,
+    8.566
+   ],
+   "duration": 11.786
+  },
+  "specialists-intro": {
+   "hash": "3a19ee160600",
+   "sentenceTimes": [
+    0,
+    5.328,
+    7.98,
+    13.821
+   ],
+   "duration": 16.325
+  },
+  "the-game": {
+   "hash": "d5964c3d2596",
+   "sentenceTimes": [
+    0,
+    2.861,
+    8.724,
+    14.831,
+    18.546
+   ],
+   "duration": 27.723
+  },
+  "god-vr": {
+   "hash": "2ebf9c4de391",
+   "sentenceTimes": [
+    0,
+    1.953
+   ],
+   "duration": 8.715
+  },
+  "tech-vr": {
+   "hash": "2f7ecb2f5f83",
+   "sentenceTimes": [
+    0,
+    4.847
+   ],
+   "duration": 7.936
+  },
+  "range": {
+   "hash": "422dae92d817",
+   "sentenceTimes": [
+    0,
+    6.123,
+    10.877,
+    15.867,
+    22.902,
+    31.265
+   ],
+   "duration": 34.044
+  }
+ }
+}
