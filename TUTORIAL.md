@@ -1,9 +1,16 @@
 # The Great Zimbabwe — tutorial plan
 
 Agreed with the developer (2026-11-02): the standard game (8 gods, all 5 specialists) for three, you and two bots;
-every rule taught over the first rounds, then the same game handed over (`end: "continue"`); the narrator is a
-**praise singer of the court**, the keeper of the kingdom's story, who speaks to you as the young ruler whose
-empire they will sing about. Warm, measured, never comic; plain words for every rule.
+every rule taught over the first rounds, then the same game handed over (`end: "continue"`).
+
+Rewritten (developer, 2026-11-14): no persona. The narrator is a plain teacher: clear, direct, complete normal
+sentences, no flourishes or inverted word order. The opening is the goal and the shape of the game only; every
+piece is explained the first time it is used, and every ring is the thing the sentence names.
+
+Voice (developer, 2026-11-10): Kokoro **af_heart** on a local Voicebox server (`narrator` in `strings.en.json`),
+a take per step, force-aligned with `align.py`. Kokoro mangles two god names, so `pronounce` respells them for the
+voice only (Tsui-Goab → "Tsoo-ee Go-ahb", Atete → "Ah-teh-teh"; picked by ear, 2026-11-14); the screen keeps the
+printed names. The other names read well as written.
 
 ## The lesson
 
@@ -11,17 +18,15 @@ The deal is pinned (`src/tutorial/pins.json`, found by `tutorial:search --object
 monument last, Xango and Dziva are in play, and Shadipinyi's plaque leads the gifts. The bots are Robin (Zulu) and
 Sam (Mutapa); their moves are recorded and replayed. Each line is a step id.
 
-**The table** — `welcome`, `the-game` (the shape of the game: craftsmen, goods, cattle, monuments; the three parts
-of a round), `map` (water, resources, starting areas), `goal` (VP against VR; the Scoring row), `order-track` (the order of play), `vr-up` (cards raise VR,
-never past 40), `queue` (the plaques), `supply` (technologies, craftsmen, resource and water tiles, shown in galleries), `gods` (12 gods, 8 drawn at random; one power each, a price in VR, one god for the game; their powers wait
-until the game is known), `specialists-intro` (all 5 in every game; paid when used), `your-panel` (plaque, cattle, discs).
+**The opening** — `goal` (VP on its track against VR on its marker; everyone starts at 20; first to reach it
+wins), `how` (discs are monument levels; ritual goods from craftsmen on resources; cattle; cards raise VR).
 
-**First monuments** — `others-first` (Robin and Sam), `first-monument` (drag yours from the mat), `first-done`,
-`first-confirm`.
+**First monuments** — `others-first` (Robin and Sam), `first-monument` (drag yours from beside the map),
+`first-done`, `first-confirm`, `first-score` (level one is 1 VP; the Scoring row).
 
-**Round 1** — `gifts` (how gifts work), `give` (you give 1), `give-confirm`, `others-gifts` (both pass), `order`
-(you move first; plaques emptied). `turn-menu`, `choose-god` (Xango), `god-vr` (your VR falls by 2), `take-action` (Place Craftsmen),
-`choose-tech` (the Potter's card), `tech-vr` (your VR rises by 3), `range` (steps; a lake is one step), `drag-craftsman`, `craftsman-done`, `set-price` (2), `turn-confirm`.
+**Round 1** — `round` (gifts, turns, revenues), `gifts` (how gifts work; the plaques), `give` (you give 1), `give-confirm`, `others-gifts` (both pass), `order`
+(you move first; plaques emptied). `turn-menu`, `choose-god` (the gods; Xango), `god-vr` (your VR falls by 2), `take-action` (Place Craftsmen),
+`tech-card` (the potter's card, part by part; three potters shared), `choose-tech`, `tech-vr` (your VR rises by 3; 40 at most), `range` (steps; a lake is one step), `drag-craftsman`, `craftsman-done`, `set-price` (2), `turn-confirm`.
 `sam-1` (Shadipinyi, an ivory carver at 3), `robin-1` (raises with Sam's carving: cattle onto Sam's card; Qamata),
 `revenue` (cards' cattle home, income by highest monument, the end check).
 
@@ -43,35 +48,37 @@ in a full-screen gallery: `gods-2` (the gods not met in play), `specialists`.
 | rule | how | where |
 |---|---|---|
 | O1 | skip | the table is set for three; the player count is the host's choice |
-| O2, O3 | shown | the-game, gifts, turn-menu, revenue |
+| O2, O3 | shown | round, gifts, turn-menu, revenue |
 | O4 | shown | round-end |
-| C1, C2, C6 | explained | map |
+| C1, C2, C6 | explained | how (resources), range (land and water), drag-monument (empty land) |
 | C32, C33, C34, C35 | explained | range |
 | C3, C4, C5, C36 | explained | rituals |
-| C7 | explained | supply |
+| C7 | explained | specialists (the shaman's tiles, while the supply lasts) |
 | C8 | shown | first-monument |
 | C9 | explained | drag-craftsman |
 | C10, C11 | explained | rituals |
 | C12 | explained | raise-confirm |
-| C13 | shown | mark |
+| C13 | shown | robin-1, mark |
 | C14 | shown | drag-craftsman |
 | C15, C16 | shown | robin-1 |
-| C17, C18 | explained | supply |
+| C17 | explained | rituals (the seven goods), sam-3 (secondary craftsmen) |
+| C18 | explained | tech-card |
 | C19 | shown | drag-craftsman |
 | C20, C21 | shown | choose-tech |
-| C22 | explained | specialists-intro |
-| C23, C24 | explained | gods |
-| C25, C26, C27 | explained | vr-up |
+| C22 | explained | sam-2 |
+| C23, C24 | explained | choose-god |
+| C25 | explained | goal |
+| C26, C27 | explained | choose-god, tech-card, tech-vr |
 | C28 | explained | gifts-2 |
-| C29 | explained | goal |
+| C29 | explained | goal, first-score, craftsman-done |
 | C30 | shown | order |
-| C31 | explained | queue |
+| C31 | explained | gifts, order |
 | C37, C38, C39, C40, C41, C42 | explained | rituals |
 | K1, K2 | skip | the map is dealt by the game |
 | K3, K4, K5, K6, K7, K8, K9, K10, K11, K12 | skip | component counts the game keeps; what runs out is said where it matters (supply, gods) |
 | S1, S2, S3, S6, S7, S8, S9, S10 | skip | setup the game does |
-| S4 | explained | specialists-intro |
-| S5 | explained | gods |
+| S4 | explained | sam-2 |
+| S5 | explained | choose-god |
 | S11 | shown | first-monument |
 | S12 | shown | gifts |
 | P1.1, P1.2, P1.3 | explained | gifts-2 |
@@ -100,13 +107,13 @@ in a full-screen gallery: `gods-2` (the gods not met in play), `specialists`.
 | P2.46 | shown | mark |
 | P2.49 | shown | raise-confirm |
 | P3.1, P3.2, P3.3 | shown | revenue |
-| P4.1, P4.7 | shown | round-end |
+| P4.1, P4.7 | shown | revenue, round-end |
 | P4.2, P4.3, P4.4, P4.5, P4.6 | explained | the-end |
 | G.XANGO | shown | choose-god |
 | G.SHADIPINYI | shown | order (your gift on his plaque, no follower), sam-1 |
 | G.QAMATA | shown | robin-1 (taken), rituals (hub fees) |
 | G.ELEGUA, G.DZIVA, G.OBATALA, G.ATETE, G.TSUIGOAB | explained | gods-2 |
-| G.ESHU, G.GU, G.ANANSI, G.ENGAI | skip | not among this deal's eight gods; each card's power is read on it (long press), as the gods step says |
+| G.ESHU, G.GU, G.ANANSI, G.ENGAI | skip | not among this deal's eight gods; each card's power is read on it (press and hold), as the specialists step says |
 | V1 | skip | a match option, not part of the standard game |
 
 ## Pieces
@@ -115,16 +122,18 @@ Every piece and printed area a rule depends on, and the step that introduces it 
 
 | piece | step |
 |---|---|
-| map tiles, water, resources, starting areas | map |
-| VP track and VP cubes | goal |
-| Scoring row (VP per monument level) | goal |
-| VR markers | goal |
-| order-of-play track and order cubes | order-track (then gifts, others-gifts, order, gifts-2, gifts-3) |
-| god and specialist cards (what they are) | vr-up, gods, specialists-intro; Shadipinyi at the first gifts (order), Xango, Qamata and the Builder where used, the rest in gods-2 and specialists |
-| plaques and their queue | queue, gifts |
-| technology cards, craftsman tiles, resource tiles, water tiles | supply |
-| your plaque, cattle, discs | your-panel |
-| the staging spot (a piece waiting beside the land) | first-monument |
+| resources, water, starting areas | how, range, others-first |
+| VP track and VP cubes | goal, first-score |
+| Scoring row (VP per monument level) | first-score |
+| VR markers | goal (then god-vr, tech-vr) |
+| your discs (monument levels) | how |
+| your cattle | how, gifts |
+| order-of-play track and order cubes | round (then others-gifts, order, turn-menu, gifts-2, gifts-3) |
+| plaques and their queue | gifts, give, order, gifts-2 |
+| god cards | order (Shadipinyi), choose-god; Qamata in robin-1; the rest in gods-2 |
+| specialist cards | sam-2 (the Builder); the rest in specialists |
+| technology cards (resource, good, VR, cost, wreaths) and craftsman tiles | tech-card |
+| the staging spot (a piece waiting beside the map) | first-monument |
 | action cards | turn-menu, take-action |
 | shields (whose a craftsman is) | craftsman-done |
 | price markers | set-price |

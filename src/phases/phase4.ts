@@ -19,12 +19,10 @@ export function phase4(root: Root, turn: Turn<any, Player, Root>): Player | unde
     turn.flush();
     return winner;
   }
-  // P4.7: clear the used markers and play another round
-  for (const sq of root.map.squares.copy())
-    for (const m of sq.used.copy()) {
-      m.parentFallback = undefined;
-      m.removeFromParent();
-    }
+  // P4.7: clear the used markers and play another round. Each goes back into the supply it was drawn from, off the
+  // table: it keeps that supply as its fallback, so the board moves it off screen. With the fallback cleared, the
+  // board slid it towards the middle of the view instead ("it disappears into the table").
+  for (const sq of root.map.squares.copy()) root.usedSupply.discard(sq.used.copy());
   turn.flush();
   return undefined;
 }

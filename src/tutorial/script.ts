@@ -12,6 +12,7 @@ import type { AiOption, Checker, Chit, Cue as CueOf, Focus as FocusOf, TutorialC
 import type { Root } from "../chits/Root";
 import type { Player } from "../chits/Player";
 import type { Square } from "../chits/Square";
+import type { MapDropTarget } from "../chits/MapDropTarget";
 import { CRAFTSMAN, GOD, SPECIALIST_DEFS } from "../consts";
 import { MapView, monumentSquares } from "../rules";
 import pinsJson from "./pins.json";
@@ -97,15 +98,12 @@ const pricePile = (value: number) => (root: Root) => root.prices.find((p) => p.v
 const spark = (pick: (me: Player) => { id?: string }) => (_root: Root, me: Player) => `spark:${pick(me).id}`;
 // A ring is the box around a chit's own mesh, and a container (the map, a stack, a pile, the display) has none: it
 // rings nothing. Ring what the container shows instead.
-const mapTiles = (root: Root) => root.map.tiles.copy();
-const displayCards = (root: Root) => [...root.display.gods.copy(), ...root.display.available.copy()];
 /** The top card of each technology in the supply (primaries, secondaries, or both). */
 const techCards = (primary?: boolean) => (root: Root) =>
   root.supply.techStacks.filter((s) => primary === undefined || CRAFTSMAN[s.kind].primary === primary).flatMap((s) => s.cards.copy().slice(-1));
-/** The top tile of each pile: the technologies' craftsmen, the shaman's resources, the water. */
-const craftsmanPiles = (root: Root) => root.supply.techStacks.flatMap((s) => s.tiles.copy().slice(-1));
-const resourcePiles = (root: Root) => root.supply.resourcePiles.flatMap((p) => p.tiles.copy().slice(-1));
-const waterPile = (root: Root) => root.supply.waterPile!.tiles.copy().slice(-1);
+/** The potter's craftsman tiles (the top one: the pile is the three shared by everyone), and its card with them. */
+const potterTiles = (root: Root) => root.supply.techStacks.filter((s) => s.kind === "potter").flatMap((s) => s.tiles.copy().slice(-1));
+const potterCardAndTiles = (root: Root) => [techTop("potter")(root)!, ...potterTiles(root)];
 /** Parts of a technology card, in its bbox units (half-extent 0.5, +y up), measured on the print (761 × 500, framed
  *  and cropped by TechFace): the resource icons top-left (one for a primary, two for a secondary), the good pictured,
  *  the VR beside the name, the cattle (cost) bottom right and the wreaths (VP) bottom left. */
@@ -150,23 +148,27 @@ const lakeWater = (root: Root) => {
   const near = new Set(g.nb[g.node[g.index(from.x, from.y)!]]);
   return squares.filter((sq, k) => sq.terrain === "water" && near.has(g.node[k]));
 };
-/** Where the lesson was recorded with the piece: the first place the game offers (what the recording's stand-in for
- *  you took). The bots' pinned moves depend on it (Robin buys from Sam, not from your potter; their monuments keep
- *  clear of yours; Sam's vessel maker reaches your potter), so the lesson pins your placements to it. */
-/** Your potter's spot: the first the game offered when the lesson was recorded (top-left square 12, 0). Selected by
- *  position from both target pools, since the targets are pooled and a view a beat behind still holds them as spare.
- *  If a new recording moves it, the check fails on this step. */
+/** Your potter's spot: the first place the game offered when the lesson was recorded (top-left square 12, 0). The
+ *  bots' pinned moves depend on it (Robin buys from Sam, not from your potter; their monuments keep clear of yours;
+ *  Sam's vessel maker reaches your potter), so the drop is only accepted there. If a new recording moves the spot,
+ *  the check fails on this step. */
 const POTTER_SPOT = { x: 12, y: 0 };
-const recordedSpot = (root: Root) =>
-  [...root.map.dropTargets.copy(), ...root.map.spareTargets.copy()].filter((t) => t.x === POTTER_SPOT.x && t.y === POTTER_SPOT.y);
-const recordedSpotShown = (root: Root) => root.map.dropTargets.filter((t) => t.x === POTTER_SPOT.x && t.y === POTTER_SPOT.y);
+const atPotterSpot = (t: MapDropTarget) => t.x === POTTER_SPOT.x && t.y === POTTER_SPOT.y;
+/** The squares the potter covers on its spot (1×2, upright). Rung on the squares, not the drop target: a target is
+ *  shown only while something is being dragged, so a ring on it draws nothing. */
+const recordedSpotShown = (root: Root) =>
+  root.map.squares.filter((sq) => sq.x === POTTER_SPOT.x && (sq.y === POTTER_SPOT.y || sq.y === POTTER_SPOT.y + 1));
+/** The ivory Robin's first carving uses (the recording's: the bots' moves are pinned). Picked by position, as the
+ *  ring must stay on it after its marker comes off at the end of the round. */
+const ROBIN_IVORY = { x: 16, y: 2 };
+const robinIvory = (root: Root) => root.map.squares.filter((sq) => sq.x === ROBIN_IVORY.x && sq.y === ROBIN_IVORY.y);
+const claySquares = (root: Root) => root.map.squares.filter((sq) => sq.printed === "clay");
 /** The same for a monument: a first one goes on the first free starting area, a new one on the first legal square. */
 const recordedStart = (root: Root) => root.map.squares.filter((sq) => sq.terrain === "start" && sq.monument.length === 0).slice(0, 1);
 const recordedBuild = (root: Root, me: Player) => monumentSquares(new MapView(root.map), me.nomadsActive).slice(0, 1);
 const sparkOf = (who: (root: Root) => Player, pick: (p: Player) => { id?: string }) => (root: Root) => `spark:${pick(who(root)).id}`;
 const cardOf = (who: (root: Root) => Player, kind: string) => (root: Root) => who(root).techs.filter((t) => t.kind === kind);
 const cattleOn = (cards: { cattle: { length: number } }[]) => cards.reduce((n, c) => n + c.cattle.length, 0);
-const supplyAll = (root: Root) => [...techCards()(root), ...craftsmanPiles(root), ...resourcePiles(root), ...waterPile(root)];
 const vpCube = (root: Root, me: Player) => root.court.board!.vpCubes.find((c) => c.colour === me.colourKey)!;
 const vrMarker = (root: Root, me: Player) => root.court.board!.vrMarkers.find((c) => c.colour === me.colourKey)!;
 const godOf = (who: (root: Root) => Player, god: string) => (root: Root) => who(root).god ?? godCard(god)(root);
@@ -187,6 +189,11 @@ const myOrderCube = (root: Root, me: Player) => root.court.board!.orderCubes.fin
 const shadipinyiPlaque = (root: Root) => root.court.queue.find((q) => q.owner === "shadipinyi");
 const craftsmenOf = (who: (root: Root) => Player) => (root: Root) => root.map.craftsmen.filter((c) => c.shield?.colour === who(root).colourKey);
 const samWoodCarver = (root: Root) => craftsmenOf(sam)(root).filter((c) => c.kind === "woodCarver");
+/** The monument you raise: your first, on its starting area (8, 6). The other, by your potter, has no good in reach. */
+const raisedMonument = (root: Root, me: Player) => monumentsOf(root, me).filter((s) => s.terrain === "start");
+/** The woods the game offers to mark: unused, within three steps of Sam's wood carver (P2.46, the rule `useResource` asks). */
+const woodChoices = (root: Root) =>
+  samWoodCarver(root).flatMap((c) => new MapView(root.map).resourcesInRange(c, 3)).filter((s) => s.used.length === 0);
 const samWoodCard = (root: Root) => sam(root).techs.filter((t) => t.kind === "woodCarver");
 // every god and specialist card, in the display or taken by a ruler (late in the lesson three gods and the Builder are)
 const allGods = (root: Root) => [...root.display.gods.copy(), ...root.players.copy().flatMap((p) => (p.god ? [p.god] : []))];
@@ -399,6 +406,7 @@ function intro(t: Strings, pins: Pins): TutorialSpec<Player, Root> {
   const samCarverDown = checks.state<Player, Root>((root) => root.map.craftsmen.some((c) => c.kind === "ivoryCarver"));
   const samCarverPaid = checks.state<Player, Root>((root) => root.map.craftsmen.some((c) => c.kind === "ivoryCarver" && !!c.shield));
   // Robin's first turn
+  const robinMarked = checks.state<Player, Root>((root) => robinIvory(root).some((sq) => sq.used.length > 0));
   const robinPaidSam = checks.state<Player, Root>((root) => cattleOn(cardOf(sam, "ivoryCarver")(root)) >= 3);
   const robinLevel2 = checks.state<Player, Root>((root) => monumentsOf(root, robin(root)).some((m) => m.monument.length >= 2));
   // the first revenues
@@ -450,82 +458,24 @@ function intro(t: Strings, pins: Pins): TutorialSpec<Player, Root> {
 
   const steps: Step[] = [
     // ------------------------------------------------------------------------- the table
-    narrate("welcome", { box: { anchor: "center" }, focus: [{ ring: mapTiles, reveal: true }] }),
-    narrate(
-      "the-game",
-      beats("the-game", [
-        ["", [{ ring: terrain(["clay", "wood", "ivory", "diamond"]), separate: true, dim: true, zoom: false }]],
-        ["buy those goods", [{ arrow: { ui: spark((me) => me.cattle) } }]],
-        ["bring fame", [{ ring: (root) => root.court.board!, reveal: true }]],
-        ["three parts", [{ ring: plaques, separate: true }]],
-      ]),
-    ),
-    narrate(
-      "map",
-      beats("map", [
-        // water and resources lie all over the land: one box round them all would be the whole map, so each square
-        // is ringed on its own and the rest dimmed (dim on every beat, so it stays steady through the step)
-        ["", [{ ring: mapTiles, reveal: true, dim: true }]],
-        ["water", [{ ring: terrain(["water"]), separate: true, dim: true, zoom: false }]],
-        ["Clay, wood, ivory", [{ ring: terrain(["clay", "wood", "ivory", "diamond"]), separate: true, dim: true, zoom: false }]],
-        ["starting areas", [{ ring: terrain(["start"]), separate: true, arrow: true, dim: true }]],
-      ]),
-    ),
+    // The opening is the goal and the shape of the game, each sentence on its piece; everything else is taught where
+    // it is first used (the developer: "explain things as they use them")
     narrate(
       "goal",
       beats("goal", [
         ["", [{ ring: (root) => root.court.board!, reveal: true }]],
-        ["victory points", [{ ring: vpCube, arrow: true }]],
-        ["monuments earn", [{ ring: scoringRow }]],
-        ["victory requirement", [{ ring: vrMarker, arrow: true }]],
-        ["Everyone begins", [{ ring: (root) => root.court.board!.vrMarkers.copy() }]],
-        ["first ruler", [{ ring: vpCube, arrow: true }, { ring: vrMarker, arrow: true }]],
+        ["Your VP is shown", [{ ring: vpCube, arrow: true }]],
+        ["Your VR is shown", [{ ring: vrMarker, arrow: true }]],
+        ["The first player", [{ ring: vpCube, arrow: true }, { ring: vrMarker, arrow: true }]],
       ]),
     ),
     narrate(
-      "order-track",
-      beats("order-track", [
-        ["", [{ ring: orderTrack, arrow: true }]],
-        ["a cube shows", [{ ring: (root) => root.court.board!.orderCubes.copy(), separate: true }]],
-      ]),
-    ),
-    narrate("queue", { focus: [{ ring: plaques, separate: true, reveal: true }] }),
-    // one craft in full (the wood carver and its sculptor, each part of the card ringed as it is named), then the rest
-    narrate(
-      "supply",
-      beats("supply", [
-        ["", [{ ring: supplyAll, reveal: true }]],
-        ["Take the wood carver", [{ ring: techTop("woodCarver") }], show(techTop("woodCarver"))],
-        ["It works wood", [{ ring: onCard(techTop("woodCarver"), CARD_PART.icon), arrow: true }]],
-        ["the mask pictured", [{ ring: onCard(techTop("woodCarver"), CARD_PART.picture) }]],
-        ["beside its name", [{ ring: onCard(techTop("woodCarver"), CARD_PART.vr), arrow: true }]],
-        ["costs the cattle", [{ ring: onCard(techTop("woodCarver"), CARD_PART.cattle), arrow: true }]],
-        ["for each wreath", [{ ring: onCard(techTop("woodCarver"), CARD_PART.wreaths), arrow: true }]],
-        ["The sculptor refines", [{ ring: techTop("sculptor") }], show((root) => [techTop("woodCarver")(root)!, techTop("sculptor")(root)!])],
-        ["as well as wood", [{ ring: onCard(techTop("sculptor"), CARD_PART.icons2), arrow: true }]],
-        ["Every craft works", [], show(techCards())],
-        ["Beside each card", [], show(craftsmanPiles)],
-        ["resource tiles", [], show((root) => [...resourcePiles(root), ...waterPile(root)])],
-      ]),
-    ),
-    // the idea of the gods, then of the specialists, each shown full screen; what each one does comes once the game
-    // is known (gods-2, specialists)
-    narrate("gods", beats("gods", [["", [], show((root) => root.display.gods.copy())]])),
-    narrate("specialists-intro", beats("specialists-intro", [["", [], show((root) => root.display.available.copy())]])),
-    narrate(
-      "vr-up",
-      beats("vr-up", [
-        ["", [{ ring: displayCards, reveal: true }]],
-        ["technology", [{ ring: techCards(), reveal: true }]],
-        ["forty", [{ ring: (root) => root.court.board!, reveal: true }]],
-      ]),
-    ),
-    narrate(
-      "your-panel",
-      beats("your-panel", [
-        ["", [{ ring: (_root, me) => me.plaque!, reveal: true }], close],
-        ["cattle", [{ arrow: { ui: spark((me) => me.cattle) } }]],
-        ["discs", [{ arrow: { ui: spark((me) => me.discSpark) } }]],
+      "how",
+      beats("how", [
+        ["", [{ arrow: { ui: spark((me) => me.discSpark) } }]],
+        ["Craftsmen make", [{ ring: terrain(["clay", "wood", "ivory", "diamond"]), separate: true, dim: true, zoom: false }]],
+        ["You buy the goods", [{ arrow: { ui: spark((me) => me.cattle) } }]],
+        ["raises your VR", [{ ring: vrMarker, arrow: true }]],
       ]),
     ),
     othersStep("others-first", othersFirst, { focus: [{ ring: terrain(["start"]), separate: true }] }),
@@ -538,32 +488,53 @@ function intro(t: Strings, pins: Pins): TutorialSpec<Player, Root> {
     }),
     doIt("first-done", { key: "firstMonument.confirm" }, awaitingConfirm(() => false), { focus: [{ arrow: { ui: "button:Done" } }] }),
     confirm("first-confirm"),
+    narrate(
+      "first-score",
+      beats("first-score", [
+        ["", [{ ring: (root) => root.map.squares.filter((s) => s.monument.length > 0), separate: true }]],
+        ["every cube", [{ ring: (root) => root.court.board!.vpCubes.copy() }]],
+        ["Higher levels", [{ ring: scoringRow, arrow: true }]],
+      ]),
+    ),
+    narrate(
+      "round",
+      beats("round", [
+        ["", []],
+        ["First come the gifts", [{ ring: orderTrack, arrow: true }]],
+        ["Last come the revenues", [{ arrow: { ui: spark((me) => me.cattle) } }]],
+      ]),
+    ),
 
     // ------------------------------------------------------------------------- round 1: gifts
     narrate(
       "gifts",
       beats("gifts", [
-        ["", [{ ring: plaques, separate: true }]],
-        ["order of play is kept", [{ ring: orderTrack, arrow: true }]],
-        ["A gift must beat", [{ ring: plaques, separate: true }]],
+        ["", [{ ring: orderTrack, arrow: true }]],
+        ["Each gift must be", [{ arrow: { ui: spark((me) => me.cattle) } }]],
+        ["dealt out one at a time", [{ ring: plaques, separate: true }]],
       ]),
     ),
-    doIt("give", { key: "bid.give" }, awaitingConfirm(() => false), { focus: [{ arrow: { ui: "prompt" } }] }),
+    doIt("give", { key: "bid.give" }, awaitingConfirm(() => false), {
+      ...beats("give", [
+        ["", [{ ring: (_root, me) => me.plaque!, arrow: true }]],
+        ["Give one cattle", [{ arrow: { ui: "prompt" } }]],
+      ]),
+    }),
     confirm("give-confirm"),
     othersStep("others-gifts", myPrompt("Robin and Sam are answering your gift."), {
       ...beats("others-gifts", [
-        ["", [{ ring: plaques, separate: true }]],
+        ["", []],
         ["Both pass", [{ ring: orderTrack, arrow: true }]],
       ]),
     }),
     narrate(
       "order",
       beats("order", [
-        ["", [{ ring: orderTrack }, { ring: myOrderCube, arrow: true }]],
-        ["Then each ruler takes", [{ ring: plaques, separate: true }]],
+        ["", [{ ring: myOrderCube, arrow: true }]],
+        ["on their own plaque", [{ ring: plaques, separate: true }]],
         ["the front plaque", [{ ring: shadipinyiPlaque, arrow: true }]],
-        ["god of drunks", [{ ring: godCard("shadipinyi"), arrow: true }]],
-        ["No one adores him", [{ ring: shadipinyiPlaque, arrow: true }]],
+        ["Whoever adores Shadipinyi", [{ ring: godCard("shadipinyi"), arrow: true }]],
+        ["Nobody has chosen him", [{ ring: shadipinyiPlaque, arrow: true }]],
       ]),
     ),
 
@@ -572,9 +543,8 @@ function intro(t: Strings, pins: Pins): TutorialSpec<Player, Root> {
       "turn-menu",
       beats("turn-menu", [
         ["", [{ ring: orderTrack, arrow: true }]],
-        ["a god or a specialist", [{ arrow: { ui: "button:Gods" } }, { arrow: { ui: "button:Specialists" } }]],
         ["one action", [{ arrow: { ui: "button:Actions" } }]],
-        ["galleries", [{ arrow: { ui: "button:Gods" } }, { arrow: { ui: "button:Actions" } }]],
+        ["one new god", [{ arrow: { ui: "button:Gods" } }, { arrow: { ui: "button:Specialists" } }]],
       ]),
     ),
     doIt("choose-god", { key: "turn.god", chit: godCard("xango") }, checks.state((_root, me) => me.god?.god === "xango"), {
@@ -585,6 +555,25 @@ function intro(t: Strings, pins: Pins): TutorialSpec<Player, Root> {
     doIt("take-action", { key: "turn.action", chit: actionCard("craftsmen") }, prompted(/choose a craftsman/), {
       focus: [{ ring: actionCard("craftsmen"), arrow: true }],
     }),
+    // the technology card taught on the one you are about to take, each part ringed as it is named
+    narrate(
+      "tech-card",
+      beats("tech-card", [
+        ["", [], show(techCards(true))],
+        ["This is the potter's card", [{ ring: techTop("potter") }], show(potterCardAndTiles)],
+        ["The potter works clay", [{ ring: onCard(techTop("potter"), CARD_PART.icon), arrow: true }]],
+        ["It makes pottery", [{ ring: onCard(techTop("potter"), CARD_PART.picture) }]],
+        ["next to its name", [{ ring: onCard(techTop("potter"), CARD_PART.vr), arrow: true }]],
+        [
+          "Each potter costs",
+          [
+            { ring: onCard(techTop("potter"), CARD_PART.cattle), arrow: true },
+            { ring: onCard(techTop("potter"), CARD_PART.wreaths), arrow: true },
+          ],
+        ],
+        ["only three potters", [{ ring: potterTiles }]],
+      ]),
+    ),
     doIt("choose-tech", { key: "place.tile", chit: techTop("potter") }, checks.state((root) => !!root.map.stage.piece), {
       focus: [{ ring: techTop("potter"), arrow: true }],
     }),
@@ -597,15 +586,15 @@ function intro(t: Strings, pins: Pins): TutorialSpec<Player, Root> {
         ["", [{ ring: terrain(["clay"]), separate: true, dim: true, zoom: false }]],
         ["A step is one square", [{ ring: plainClay, arrow: true, dim: true, zoom: false }]],
         [
-          "Take this clay",
+          "From this clay, every ringed",
           [
             { ring: plainClay, arrow: true, dim: true, zoom: false },
             { ring: (root) => reachOf(root, plainClay(root)), separate: true, dim: true, zoom: false },
           ],
         ],
-        ["Water is different", [{ ring: lakeClay, arrow: true, dim: true, zoom: false }, { ring: lakeWater, separate: true, dim: true, zoom: false }]],
+        ["Water works differently", [{ ring: lakeClay, arrow: true, dim: true, zoom: false }, { ring: lakeWater, separate: true, dim: true, zoom: false }]],
         [
-          "reaches straight across",
+          "right across the lake",
           [
             { ring: lakeClay, arrow: true, dim: true, zoom: false },
             { ring: (root) => reachOf(root, lakeClay(root)), separate: true, dim: true, zoom: false },
@@ -613,20 +602,20 @@ function intro(t: Strings, pins: Pins): TutorialSpec<Player, Root> {
         ],
       ]),
     ),
-    doIt("drag-craftsman", { key: "place.drag", target: recordedSpot }, checks.state((root) => !root.map.stage.piece && root.map.craftsmen.some((c) => !c.shield)), {
+    doIt("drag-craftsman", { key: "place.drag", targetIs: atPotterSpot }, checks.state((root) => !root.map.stage.piece && root.map.craftsmen.some((c) => !c.shield)), {
       ...beats("drag-craftsman", [
         ["", [{ ring: (root) => root.map.stage, arrow: true }]],
-        ["outlined places", [{ ring: (root) => root.map.dropTargets.copy(), separate: true }]],
-        ["the ringed place", [{ ring: recordedSpotShown, arrow: true }]],
+        ["When you drag it", [{ ring: claySquares, separate: true }]],
+        ["the ringed spot", [{ ring: recordedSpotShown, arrow: true }]],
       ]),
     }),
     doIt("craftsman-done", { key: "place.confirm" }, prompted(/set the price/), {
       ...beats("craftsman-done", [
         ["", [{ arrow: { ui: "button:Rotate" } }]],
-        ["Today, press Done", [{ arrow: { ui: "button:Done" } }]],
-        ["your shield on it", [{ ring: myCraftsmen, arrow: true }]],
-        ["Its cost", [{ arrow: { ui: spark((me) => me.cattle) } }, { ring: vpCube, arrow: true, zoom: false }]],
-        ["With no cattle left", [{ arrow: { ui: "button:Done" } }]],
+        ["Press Done.", [{ arrow: { ui: "button:Done" } }]],
+        ["The shield on it", [{ ring: myCraftsmen, arrow: true }]],
+        ["It cost two cattle", [{ arrow: { ui: spark((me) => me.cattle) } }, { ring: vpCube, arrow: true, zoom: false }]],
+        ["no cattle left", [{ arrow: { ui: spark((me) => me.cattle) } }]],
       ]),
     }),
     doIt("set-price", { key: "price.set", chit: pricePile(2) }, awaitingConfirm(() => false), { focus: [{ ring: pricePile(2), arrow: true }] }),
@@ -655,10 +644,12 @@ function intro(t: Strings, pins: Pins): TutorialSpec<Player, Root> {
       robinRaised,
       beats("robin-1", [
         ["", [{ ring: (root) => monumentsOf(root, robin(root)), arrow: true }], hold],
-        ["He buys an ivory carving", [{ ring: (root) => root.map.craftsmen.filter((c) => c.kind === "ivoryCarver"), arrow: true }]],
+        ["he buys an ivory carving", [{ ring: (root) => root.map.craftsmen.filter((c) => c.kind === "ivoryCarver"), arrow: true }]],
+        ["uses up one ivory", [{ ring: (root) => root.map.craftsmen.filter((c) => c.kind === "ivoryCarver") }, { ring: robinIvory, arrow: true }]],
+        ["A marker goes on", [{ ring: robinIvory, arrow: true }], upTo(robinMarked)],
         // the cattle leave Robin's herd (his counter) and land on Sam's card
-        ["He pays its price", [{ ring: cardOf(sam, "ivoryCarver"), arrow: true }, { arrow: { ui: sparkOf(robin, (p) => p.cattle) } }], upTo(robinPaidSam)],
-        ["Now his monument stands", [{ ring: (root) => monumentsOf(root, robin(root)), arrow: true }], upTo(robinLevel2)],
+        ["He pays Sam's price", [{ ring: cardOf(sam, "ivoryCarver"), arrow: true }, { arrow: { ui: sparkOf(robin, (p) => p.cattle) } }], upTo(robinPaidSam)],
+        ["His monument is now level two", [{ ring: (root) => monumentsOf(root, robin(root)), arrow: true }], upTo(robinLevel2)],
         ["Then Robin adores Qamata", [{ ring: godOf(robin, "qamata"), arrow: true }], upTo(robinRaised)],
       ]),
     ),
@@ -666,9 +657,10 @@ function intro(t: Strings, pins: Pins): TutorialSpec<Player, Root> {
       "revenue",
       beats("revenue", [
         ["", [{ arrow: { ui: spark((me) => me.cattle) } }], hold],
-        ["come home", [{ ring: cardOf(sam, "ivoryCarver"), arrow: true }, { arrow: { ui: sparkOf(sam, (p) => p.cattle) } }], upTo(samCollected)],
-        ["highest monument", [{ ring: (root) => root.map.squares.filter((s) => s.monument.length > 0), separate: true }], upTo(roundAt(2))],
+        ["go back to the cards' owners", [{ ring: cardOf(sam, "ivoryCarver"), arrow: true }, { arrow: { ui: sparkOf(sam, (p) => p.cattle) } }], upTo(samCollected)],
+        ["highest monument", [{ ring: (root) => root.map.squares.filter((s) => s.monument.length > 0), separate: true }]],
         ["VP had reached", [{ ring: (root) => root.court.board! }]],
+        ["the markers come off", [{ ring: robinIvory, arrow: true }], upTo(roundAt(2))],
       ]),
     ),
     othersStep(
@@ -676,9 +668,9 @@ function intro(t: Strings, pins: Pins): TutorialSpec<Player, Root> {
       orderSet,
       beats("gifts-2", [
         ["", [{ ring: plaques, separate: true }], hold],
-        ["Shadipinyi's always leads", [{ ring: shadipinyiPlaque, arrow: true }]],
+        ["always goes in front", [{ ring: shadipinyiPlaque, arrow: true }]],
         ["Sam opens", [{ ring: plaques, separate: true }], upTo(robinPassed2)],
-        ["you must pass", [{ ring: orderTrack, arrow: true }], upTo(orderSet)],
+        ["so you pass", [{ ring: orderTrack, arrow: true }], upTo(orderSet)],
       ]),
     ),
     watch(
@@ -688,9 +680,9 @@ function intro(t: Strings, pins: Pins): TutorialSpec<Player, Root> {
       beats("sam-2", [
         ["", [{ ring: (root) => monumentsOf(root, sam(root)), arrow: true }], hold],
         ["his own carver", [{ ring: (root) => root.map.craftsmen.filter((c) => c.kind === "ivoryCarver"), arrow: true }]],
-        ["He still pays its price", [{ ring: cardOf(sam, "ivoryCarver"), arrow: true }, { arrow: { ui: sparkOf(sam, (p) => p.cattle) } }], upTo(samPaidOwn)],
-        ["Now his monument stands", [{ ring: (root) => monumentsOf(root, sam(root)), arrow: true }], upTo(samLevel2)],
-        ["the Builder", [{ ring: specialistOf(sam, "builder"), arrow: true }, { arrow: { ui: sparkOf(sam, (p) => p.cattle) } }], upTo(samBuilder)],
+        ["He still pays the price", [{ ring: cardOf(sam, "ivoryCarver"), arrow: true }, { arrow: { ui: sparkOf(sam, (p) => p.cattle) } }], upTo(samPaidOwn)],
+        ["His monument is now level two", [{ ring: (root) => monumentsOf(root, sam(root)), arrow: true }], upTo(samLevel2)],
+        ["he takes the Builder", [{ ring: specialistOf(sam, "builder"), arrow: true }, { arrow: { ui: sparkOf(sam, (p) => p.cattle) } }], upTo(samBuilder)],
       ]),
     ),
     doIt("build", { key: "turn.action", chit: actionCard("build") }, checks.state((root) => !!root.map.stage.piece), {
@@ -709,8 +701,8 @@ function intro(t: Strings, pins: Pins): TutorialSpec<Player, Root> {
       "revenue-2",
       beats("revenue-2", [
         ["", [{ ring: (root) => monumentsOf(root, sam(root)) }], hold],
-        ["Sam's Builder card", [{ ring: specialistOf(sam, "builder"), arrow: true }, { arrow: { ui: sparkOf(sam, (p) => p.cattle) } }], upTo(builderEmptied)],
-        ["level two", [{ ring: (root) => root.map.squares.filter((s) => s.monument.length >= 2), separate: true }], upTo(roundAt(3))],
+        ["his Builder card", [{ ring: specialistOf(sam, "builder"), arrow: true }, { arrow: { ui: sparkOf(sam, (p) => p.cattle) } }], upTo(builderEmptied)],
+        ["level two monument", [{ ring: (root) => root.map.squares.filter((s) => s.monument.length >= 2), separate: true }], upTo(roundAt(3))],
       ]),
     ),
     othersStep(
@@ -719,8 +711,8 @@ function intro(t: Strings, pins: Pins): TutorialSpec<Player, Root> {
       beats("gifts-3", [
         ["", [{ ring: plaques, separate: true }], hold],
         ["Sam gives one", [{ ring: plaques, separate: true }], upTo(giftsTo2)],
-        ["once more you pass", [{ ring: orderTrack, arrow: true }], upTo(youPassed3)],
-        ["wins the first place", [{ ring: orderTrack, arrow: true }], upTo(samFirst3)],
+        ["you pass again", [{ ring: orderTrack, arrow: true }], upTo(youPassed3)],
+        ["takes first place", [{ ring: orderTrack, arrow: true }], upTo(samFirst3)],
         ["Shadipinyi's plaque", [{ ring: shadipinyiPlaque, arrow: true }, { arrow: { ui: sparkOf(sam, (p) => p.cattle) } }], upTo(turnAt(7))],
       ]),
     ),
@@ -730,23 +722,23 @@ function intro(t: Strings, pins: Pins): TutorialSpec<Player, Root> {
       samTurn3Over,
       beats("sam-3", [
         ["", [{ ring: craftsmenOf(sam), separate: true }], hold],
-        ["A vessel maker", [{ ring: (root) => root.map.craftsmen.filter((c) => c.kind === "vesselMaker" || c.kind === "potter"), separate: true }], upTo(vesselDown)],
-        ["pay you", [{ ring: (root) => root.map.craftsmen.filter((c) => c.kind === "potter"), arrow: true }, { ring: (_root, me) => me.techs.copy() }]],
-        ["no longer serve", [{ ring: (root) => root.map.craftsmen.filter((c) => c.kind === "potter" || c.kind === "vesselMaker"), separate: true }]],
-        ["a wood carver too", [{ ring: (root) => root.map.craftsmen.filter((c) => c.kind === "woodCarver"), arrow: true }], upTo(samWoodDown)],
+        ["He places a vessel maker", [{ ring: (root) => root.map.craftsmen.filter((c) => c.kind === "vesselMaker" || c.kind === "potter"), separate: true }], upTo(vesselDown)],
+        ["pay you as well", [{ ring: (root) => root.map.craftsmen.filter((c) => c.kind === "potter"), arrow: true }, { ring: (_root, me) => me.techs.copy() }]],
+        ["pottery on its own", [{ ring: (root) => root.map.craftsmen.filter((c) => c.kind === "potter" || c.kind === "vesselMaker"), separate: true }]],
+        ["Sam also places a wood carver", [{ ring: (root) => root.map.craftsmen.filter((c) => c.kind === "woodCarver"), arrow: true }], upTo(samWoodDown)],
         ["His Builder", [{ ring: specialistOf(sam, "builder"), arrow: true }], upTo(samTurn3Over)],
       ]),
     ),
     othersStep("robin-3", prompted(/play the turn/), { gallery: "close", focus: [{ ring: (root) => monumentsOf(root, robin(root)), separate: true }] }),
     doIt("raise", { key: "turn.action", chit: actionCard("raise") }, prompted(/mark the/), {
       ...beats("raise", [
-        ["", [{ ring: (root, me) => monumentsOf(root, me)[0], arrow: true }]],
-        ["Sam's wood carver", [{ ring: samWoodCarver, arrow: true }]],
+        ["", [{ ring: raisedMonument, arrow: true }]],
+        ["Sam's wood carver", [{ ring: samWoodCarver, arrow: true }, { ring: raisedMonument }]],
         ["Choose Raise", [{ ring: actionCard("raise"), arrow: true }]],
       ]),
     }),
     doIt("mark", { key: "raise.resource" }, awaitingConfirm(() => false), {
-      focus: [{ ring: samWoodCarver, arrow: true }, { ring: terrain(["wood"]), separate: true }],
+      focus: [{ ring: samWoodCarver, arrow: true }, { ring: woodChoices, separate: true }],
     }),
     // its narration finishes after your Confirm, as round 4 begins: it holds the board where round-end does
     confirm("raise-confirm", {
@@ -755,19 +747,19 @@ function intro(t: Strings, pins: Pins): TutorialSpec<Player, Root> {
       // the price leaves your herd (your counter) and lands on Sam's card
       ...beats("raise-confirm", [
         ["", [{ ring: samWoodCard, arrow: true }, { arrow: { ui: spark((me) => me.cattle) } }]],
-        ["Your monument stands", [{ ring: (root, me) => monumentsOf(root, me), separate: true }]],
-        ["Confirm.", [{ arrow: { ui: "button:Confirm" } }]],
+        ["Your monument is now level two", [{ ring: raisedMonument, arrow: true }]],
+        ["Press Confirm.", [{ arrow: { ui: "button:Confirm" } }]],
       ]),
     }),
     narrate("rituals", {
       pauseAi: true, // from here to the hand-over the bots hold (see round-end)
       ...beats("rituals", [
         ["", [{ ring: (root, me) => monumentsOf(root, me), separate: true }]],
-        ["different", [{ ring: (root) => root.map.craftsmen.copy(), separate: true }]],
-        ["secondary good", [{ ring: (root) => root.map.craftsmen.filter((c) => c.kind === "potter" || c.kind === "vesselMaker"), separate: true }]],
+        ["all be different", [{ ring: (root) => root.map.craftsmen.copy(), separate: true }]],
+        ["like a vessel", [{ ring: (root) => root.map.craftsmen.filter((c) => c.kind === "potter" || c.kind === "vesselMaker"), separate: true }]],
         ["through hubs", [{ ring: (root) => root.map.squares.filter((s) => s.monument.length > 0), separate: true }]],
         ["Qamata's power", [{ ring: godOf(robin, "qamata"), arrow: true }]],
-        ["hubs cost nothing", [{ ring: (root) => root.map.craftsmen.copy(), separate: true }]],
+        ["hubs are free", [{ ring: (root) => root.map.craftsmen.copy(), separate: true }]],
       ]),
     }),
     // how each god and specialist changes the game, now that it is known: one card at a time, full screen
@@ -783,7 +775,7 @@ function intro(t: Strings, pins: Pins): TutorialSpec<Player, Root> {
       ...beats("specialists", [
         ["", [], show(allSpecialists)],
         ...SPECIALIST_DEFS.map((s): [string, Focus[]] => [`The ${s.name.toLowerCase()}`, [{ ring: anySpecialist(s.id), arrow: true }]]),
-        ["Press long", []],
+        ["Press and hold", []],
       ]),
     }),
     // The closing steps talk over the start of round 4: the bots hold their gifts until the hand-over, so every

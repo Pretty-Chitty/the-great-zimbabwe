@@ -1,0 +1,82 @@
+{
+  "id": "greatzimbabwe",
+  "major": 1,
+  "minPlayers": 2,
+  "maxPlayers": 5,
+  "configurationOptions": [
+    {
+      "fieldName": "variant",
+      "config": {
+        "label": "Gods and specialists",
+        "choices": [
+          {
+            "label": "Standard: 8 random gods, all specialists",
+            "id": "standard"
+          },
+          {
+            "label": "First play: 6 set gods, no specialists",
+            "id": "firstPlay"
+          }
+        ]
+      },
+      "currentValue": "standard"
+    },
+    {
+      "fieldName": "dziva",
+      "config": {
+        "label": "Dziva",
+        "choices": [
+          {
+            "label": "Changes prices from her next turn",
+            "id": "nextTurn"
+          },
+          {
+            "label": "Changes prices as soon as she is chosen",
+            "id": "atOnce"
+          }
+        ]
+      },
+      "currentValue": "nextTurn"
+    }
+  ],
+  "version": "1.0.3",
+  "coreVersion": "2.3.5",
+  "backgroundColor": "#110A0E",
+  "foregroundColor": "#FFFFFFE6",
+  "name": "The Great Zimbabwe",
+  "licenseInformation": "",
+  "implementationNotes": "All rules implemented. Specialists are used before or after your main action, not in the middle of it. Xango wins a tie on how far players overshoot their VR. Each player has 21 monument levels.",
+  "publisher": "Splotter Spellen",
+  "designer": "Jeroen Doumen, Joris Wiersinga",
+  "artist": "Ynze Moedt",
+  "tutorialVideoUrl": "",
+  "rulesPdfUrl": "",
+  "purchaseUrl": "",
+  "publisherUrl": "http://www.splotter.nl",
+  "repositoryUrl": "",
+  "description": "African kingdoms raise monuments to win cultural dominance. The more power you take from gods, specialists and technologies, the more points you need to win.",
+  "boxArt": "https://pretty-chitty.b-cdn.net/the-great-zimbabwe/90482bfc33df3f96fe28.f0c0cdcb.jpg",
+  "screenshot": "https://pretty-chitty.b-cdn.net/the-great-zimbabwe/35bfc7403e55633794fa.905c18ff.jpg",
+  "demos": [
+    {
+      "id": "demo",
+      "kind": "demo",
+      "title": "Demo"
+    },
+    {
+      "id": "tutorial",
+      "kind": "tutorial",
+      "title": "How to play",
+      "locales": [
+        "en"
+      ],
+      "titles": {
+        "en": "How to play"
+      },
+      "steps": 49,
+      "requires": []
+    }
+  ],
+  "webEntry": "https://pretty-chitty.b-cdn.net/the-great-zimbabwe/game.b7e3d877eab54c16b458.js",
+  "nodeEntry": "https://pretty-chitty.b-cdn.net/the-great-zimbabwe/node.d9d37c5ac44aff6c2657.js"
+}

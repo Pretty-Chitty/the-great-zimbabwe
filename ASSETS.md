@@ -25,6 +25,6 @@ Every shipped image is built by `scripts/art/build_art.py` from the Tabletop Sim
 | panel tab icons | 2 cut + 2 reused | file | the board's ziggurat, Gu's figure; start square; diamond cutter tile | have |
 | fonts | 2 | package | `@fontsource/finger-paint` (card text, titles, the aid's headings); Quicksand for the interface | have |
 | table | 1 | file | a photographed wood top, ambientCG Wood049 (CC0, `art-src/cc0/`), its grain greyed (`build_table`) and tinted per panel from `TABLE_TINT`, so it reads as stained wood; plain repeats (it tiles seamlessly). The developer asked for "an actual table, or dirt": Ground103 (CC0 dry earth) is in `art-src/cc0/` as the alternative | have |
-| box art, screenshot | 2 | file | BGG id 111341; a capture of the port (Phase 14) | **placeholder** |
+| box art, screenshot | 2 | file | `static/boxArt.jpg` from BGG id 111341 (600 px); `static/screenshot.jpg` a capture of the port | have |
 
 Not used: the mod's 8000-px lighting glows, its audio, its generic card back.

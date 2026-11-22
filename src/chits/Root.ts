@@ -6,6 +6,7 @@ import { Supply } from "./Supply";
 import { Court } from "./Court";
 import { Display } from "./Display";
 import { CattleStock } from "./CattleStock";
+import { UsedSupply } from "./UsedSupply";
 import { GodBox } from "./GodBox";
 import { PlayerAid } from "./PlayerAid";
 import { Player } from "./Player";
@@ -47,6 +48,7 @@ export class Root extends RootChit<Player> {
   @ChildOutlet public court = new Court();
   @ChildOutlet public display = new Display();
   @ChildOutlet public stock = new CattleStock();
+  @ChildOutlet public usedSupply = new UsedSupply();
   @ChildOutlet public godBox = new GodBox();
   @ChildOutlet public playerAid = new PlayerAid();
   /** The three main actions (P2.2c), reached only through the actions gallery. */

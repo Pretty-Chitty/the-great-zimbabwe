@@ -38,7 +38,7 @@ export default class GreatZimbabwe implements Game<Player, Root> {
     name: "The Great Zimbabwe",
     licenseInformation: "",
     implementationNotes:
-      "All rules implemented. Cattle and used markers are unlimited; monument discs are limited to 21 per player. Xango wins a tie on overshoot. Specialists may be used before or after the main action, not inside it. Options: the first-play variant (6 set gods, no specialists), and Dziva acting on the turn she is chosen (default: from the next turn).",
+      "All rules implemented. Specialists are used before or after your main action, not in the middle of it. Xango wins a tie on how far players overshoot their VR. Each player has 21 monument levels.",
     publisher: "Splotter Spellen",
     designer: "Jeroen Doumen, Joris Wiersinga",
     artist: "Ynze Moedt",

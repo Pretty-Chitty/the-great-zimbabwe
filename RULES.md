@@ -419,18 +419,21 @@ Each has a proposed answer, which the port will use unless the developer says ot
 
 - **Q1 Start tile orientation.** [RB] places the start tile "in the middle" and gives only the other tiles a
   random orientation. *Proposal:* rotate the start tile at random as well; the layout is symmetric enough that it
-  changes nothing but variety.
+  changes nothing but variety. **Resolved (developer, 2026-11-14):** as proposed.
 - **Q2 Monument disc limit.** Each colour has 22 discs; one is the VR marker, leaving 21 monument levels. [RB]
   never says the discs limit building. **Resolved (developer, 2026-11-01):** enforce 21 monument levels per
   player.
 - **Q3 Cattle and used markers.** 60 cattle (value 120) and 25 used markers. [RB] never says what happens if they
   run out. **Resolved (developer, 2026-11-01):** both unlimited.
 - **Q4 Throne maker's resource.** The throne maker's card shows an ivory carving and a wood icon. The player aid
-  shows ivory carving + wood → throne. *Proposal:* the throne maker needs **wood** (T2).
+  shows ivory carving + wood → throne. *Proposal:* the throne maker needs **wood** (T2). **Resolved (developer,
+  2026-11-14):** wood, unlike the other secondaries.
 - **Q5 Shadipinyi with no adorer.** If Shadipinyi is in play but nobody adores him, his plaque still takes
-  cattle (P1.3). *Proposal:* those cattle go back to the common stock at the end of Phase I.
+  cattle (P1.3). *Proposal:* those cattle go back to the common stock at the end of Phase I. **Resolved
+  (developer, 2026-11-14):** as proposed.
 - **Q6 Elegua's "first gift".** *Proposal:* the Elegua player's own first gift of each Phase I (not the phase's
-  first gift). Up to 3 of it comes from the common stock, so Elegua may give up to 3 with an empty stock.
+  first gift). Up to 3 of it comes from the common stock, so Elegua may give up to 3 with an empty stock. **Resolved
+  (developer, 2026-11-14):** as proposed.
 - **Q7 Xango ties.** [RB]: "should multiple players reach their VR in the same round, Xango wins any ties." Read
   either as (a) Xango wins a tie on overshoot (P4.3), as [EP] reads it, or (b) Xango wins whenever several
   players reach VR together. **Resolved (developer, 2026-11-01):** (a), Xango wins a tie on overshoot.
@@ -442,4 +445,5 @@ Each has a proposed answer, which the port will use unless the developer says ot
   specialist uses may come before or after the main action, but not in the middle of it. So the shaman can add a
   resource *before* craftsmen are placed, but not between two placements. **Resolved (developer, 2026-11-01):**
   as proposed.
-- **Q10 First-play variant.** Offer V1 as a game option? *Proposal:* yes.
+- **Q10 First-play variant.** Offer V1 as a game option? *Proposal:* yes. **Resolved (developer, 2026-11-14):**
+  offered.

@@ -21,3 +21,5 @@ art-build/
 # AI training / testbed output
 results/
 *.log
+
+__pycache__/

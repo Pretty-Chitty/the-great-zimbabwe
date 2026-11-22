@@ -522,5 +522,5 @@ async function useResource(root: Root, t: T, p: Player, squares: Square[], c: Cr
     ]);
     p.decisions++;
   }
-  sq.used.add(root.map.stage.used.draw());
+  sq.used.add(root.usedSupply.draw());
 }

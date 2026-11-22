@@ -1,7 +1,6 @@
 import { Chit, ChildOutlet, ChitRenderSpec } from "@pretty-chitty/core";
 import { TILE_THICK } from "../sizes";
 import { clickPlane } from "../render";
-import { UsedSupply } from "./UsedSupply";
 
 export const STAGE_SIZE = 2.6;
 
@@ -12,8 +11,6 @@ export class MapStage extends Chit {
   oy = 0;
 
   @ChildOutlet public piece?: Chit;
-  /** The used markers' supply sits under the mat, so a marker comes off it onto its resource. */
-  @ChildOutlet public used = new UsedSupply();
 
   override render(spec: ChitRenderSpec): void {
     spec.object = clickPlane(STAGE_SIZE, STAGE_SIZE);

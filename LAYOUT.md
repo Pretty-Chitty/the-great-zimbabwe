@@ -16,7 +16,6 @@ Root
 │  │   └ shield: Shield                  ownership marker in the owner's colour
 │  ├ waterTiles: WaterTile[≤8]           placed water tiles {x, y, rotation}
 │  ├ stage: MapStage                     the staging spot beside the map (draws nothing): a new piece waits here to be dragged
-│  │   └ used: UsedSupply (GameBagChit)  used markers, unlimited (Q3): each comes off the mat onto its resource
 │  └ dropTargets: MapDropTarget[]        invisible, piece-sized outlines for a tile being dragged
 ├ supply: Supply                         PANEL "Supply"  (laid out like the player aid's craftsman diagram)
 │  ├ techStacks: TechStack[7]            the 14 technology cards, cheaper on top (S3)
@@ -33,6 +32,7 @@ Root
 │  ├ gods: GodCard[8]
 │  └ specialists: SpecialistCard[5]
 ├ stock: CattleStock (GameBagChit)       common stock, unlimited (Q3) — hidden holder, no panel
+├ usedSupply: UsedSupply (GameBagChit)   used markers, unlimited (Q3) — hidden holder, no panel
 ├ box: Box                               the 4 gods removed at setup — hidden holder
 ├ playerAid: PlayerAid                   DROPDOWN
 ├ actions: ActionCard[3]                 gallery-only: build / place craftsmen / raise
