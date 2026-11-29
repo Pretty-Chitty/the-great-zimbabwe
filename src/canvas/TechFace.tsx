@@ -7,8 +7,8 @@ import { CARD_DARK, CARD_VR, drawIcon, titleSize, vrLabel } from "./cardStyle";
 
 const { Layered, Image, Pad, Vertical, Text, Raw, RoundedRect, Spacer } = ReactCanvas;
 
-/** Drawn at 1.5x the print: the art is the print's own pixels, everything over it is drawn crisp. */
-const K = 1.5;
+/** Drawn at 1.2x the print (913 x 600), as CardFace: the art is the print's own pixels, everything over it is drawn crisp. */
+const K = 1.2;
 const k = (n: number) => Math.round(n * K);
 const PRINT_W = 761;
 const PRINT_H = 500;

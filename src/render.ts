@@ -14,7 +14,7 @@ import {
   ShapeGeometry,
 } from "three";
 import { CLICK_COLOR, TABLE_TINT } from "./consts";
-import { TableFace } from "./canvas/TableFace";
+import { TABLE_WASH_ALPHA, TableFace } from "./canvas/TableFace";
 
 /** How high each kind of piece rises when it moves. */
 export const LIFT = { card: 0.25, piece: 0.3, marker: 1.2 } as const;
@@ -134,18 +134,45 @@ export function galleryFit(spec: ChitRenderSpec, w: number, h: number, long = 42
   spec.galleryPreferredHeight = Math.round(h * k);
 }
 
-/** Every panel draws its own table: the felt (tinted on a player's panel), far larger than the panel, behind
- *  everything. Mirrored repeats, so the felt shows no seams. */
-export function setupTable(spec: ChitRenderSpec, wash: string = TABLE_TINT.shared) {
-  const face = new TableFace().set((f) => {
-    f.wash = wash;
-  });
-  const texture = face.get().texture;
+/** sRGB <-> linear for the table's tint: the wash is mixed in sRGB, as the canvas composited it when it was baked. */
+const SRGB_GLSL = /* glsl */ `
+uniform vec3 tableWash;
+uniform float tableWashAlpha;
+vec3 tableToSRGB(vec3 c) { return mix(pow(c, vec3(0.41666)) * 1.055 - vec3(0.055), c * 12.92, vec3(lessThanEqual(c, vec3(0.0031308)))); }
+vec3 tableToLinear(vec3 c) { return mix(pow(c * 0.9478672986 + vec3(0.0521327014), vec3(2.4)), c * 0.0773993808, vec3(lessThanEqual(c, vec3(0.04045)))); }
+`;
+
+/** The table's material: the one shared grain texture with `wash` laid over it at TABLE_WASH_ALPHA in the shader,
+ *  exactly as TableFace used to bake it into a texture per tint. */
+function tableMaterial(wash: string): Material {
+  const texture = new TableFace().get().texture;
   // the wood tiles seamlessly; a mirrored repeat would print symmetric knots
   texture.wrapS = RepeatWrapping;
   texture.wrapT = RepeatWrapping;
   texture.repeat.set(5, 5);
-  const mesh = new Mesh(flatPlane(100, 100), cached(`table:${wash}`, () => new MeshPhongMaterial({ map: texture, shininess: 0 })));
+  const n = parseInt(wash.slice(1), 16);
+  const rgb = [(n >> 16) & 255, (n >> 8) & 255, n & 255].map((c) => c / 255);
+  const material = new MeshPhongMaterial({ map: texture, shininess: 0 });
+  material.onBeforeCompile = (shader) => {
+    shader.uniforms.tableWash = { value: rgb };
+    shader.uniforms.tableWashAlpha = { value: TABLE_WASH_ALPHA };
+    shader.fragmentShader = shader.fragmentShader
+      .replace("#include <map_pars_fragment>", "#include <map_pars_fragment>\n" + SRGB_GLSL)
+      .replace(
+        "#include <map_fragment>",
+        /* glsl */ `
+        vec4 tableTexel = texture2D(map, vMapUv);
+        diffuseColor.rgb *= tableToLinear(mix(tableToSRGB(tableTexel.rgb), tableWash, tableWashAlpha));
+        `,
+      );
+  };
+  return material;
+}
+
+/** Every panel draws its own table: the felt (tinted on a player's panel), far larger than the panel, behind
+ *  everything. */
+export function setupTable(spec: ChitRenderSpec, wash: string = TABLE_TINT.shared) {
+  const mesh = new Mesh(flatPlane(100, 100), cached(`table:${wash}`, () => tableMaterial(wash)));
   mesh.position.z = -0.02;
   mesh.receiveShadow = true;
   spec.ornaments.push(mesh);

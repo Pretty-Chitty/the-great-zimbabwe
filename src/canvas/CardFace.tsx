@@ -6,8 +6,10 @@ import { CARD_DARK, CARD_RULE, CARD_TEXT, CARD_VR, Grain, bodySize, seedOf, titl
 
 const { Layered, Image, Pad, Vertical, Horizontal, Text, MultiLineText, Color, RoundedRect } = ReactCanvas;
 
-/** Drawn at 1.5x the print (500 x 764): the art is the print's own pixels, everything over it is drawn crisp. */
-const K = 1.5;
+/** Drawn at 1.2x the print (600 x 917): the art is the print's own pixels, everything over it is drawn crisp. At 1.5x
+ *  the 27 card faces (these and TechFace) took ~124 MB of GPU memory, for detail only a long-press on a high-DPI
+ *  screen showed; 1.2x is ~79 MB. */
+const K = 1.2;
 const k = (n: number) => Math.round(n * K);
 const W = k(500);
 const H = k(764);
