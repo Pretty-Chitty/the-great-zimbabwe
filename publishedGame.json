@@ -39,8 +39,8 @@
       "currentValue": "nextTurn"
     }
   ],
-  "version": "1.0.6",
-  "coreVersion": "2.4.2",
+  "version": "1.0.7",
+  "coreVersion": "2.4.3",
   "backgroundColor": "#110A0E",
   "foregroundColor": "#FFFFFFE6",
   "name": "The Great Zimbabwe",
@@ -77,6 +77,6 @@
       "requires": []
     }
   ],
-  "webEntry": "https://pretty-chitty.b-cdn.net/the-great-zimbabwe/game.b58bcd0f4eb633209c08.js",
-  "nodeEntry": "https://pretty-chitty.b-cdn.net/the-great-zimbabwe/node.62d2cf47ef8131602804.js"
+  "webEntry": "https://pretty-chitty.b-cdn.net/the-great-zimbabwe/game.2e70e43f85ce32337db7.js",
+  "nodeEntry": "https://pretty-chitty.b-cdn.net/the-great-zimbabwe/node.9f59f94a7b3063645a5f.js"
 }
